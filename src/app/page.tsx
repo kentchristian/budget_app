@@ -1,6 +1,7 @@
 "use client";
 
 import FloatingButton from "@/components/FloatingButton";
+import BasicModal from "@/components/Modal";
 import Text from "@/components/Text";
 import React, { useState } from "react";
 
@@ -28,6 +29,7 @@ const page = () => {
     { id: 1, account: "Cash", amount: 0 },
   ]);
 
+  const [openModal, setOpenModal] = useState<boolean>(false);
   return (
     <>
       <div className={`${commonClassName} overflow-auto`}>
@@ -51,7 +53,6 @@ const page = () => {
         <div>
           <Text text={"Account"} sx={{ fontSize: 50 }} />
         </div>
-
         {/* Table */}
         {table.map((item, index) => (
           <div key={`${item.id} top-key`}>
@@ -69,7 +70,12 @@ const page = () => {
           </div>
         ))}
       </div>
-      <div className="fixed bottom-10 right-10 z-50">
+
+      {openModal && <BasicModal open={openModal} setOpen={setOpenModal} />}
+      <div
+        className="fixed bottom-10 right-10 z-50"
+        onClick={() => setOpenModal(true)}
+      >
         <FloatingButton />
       </div>
     </>
